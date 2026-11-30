@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load static %}
 
 {% block content %}
-{% include "partials/phero.html" with crumb="Контакты" cta1=site.phone_main cta1_url="tel:"|add:site.phone_main_link cta2="Схема проезда" cta2_url="#map" %}
+{% include "partials/phero.html" with crumb="Контакты" cta1=site.phone_main cta1_url="tel:"|add:site.phone_main_link cta2="Схема проезда" cta2_url="#map" cta3=site.phone_extra cta3_url="tel:"|add:site.phone_extra_link %}
 
 {% with s=sections.map %}{% if s %}
 <section class="light" id="map">
@@ -12,8 +12,8 @@
         <h2 style="margin-top:14px;color:#12181D;font-size:clamp(26px,3.4vw,46px)">{{ s.title|safe }}</h2>
         <div class="lab-list" style="margin-top:24px">
           <div><i>Адрес</i><span>{{ site.address_full|default:site.address }}</span></div>
-          <div><i>Отдел продаж</i><span><a class="cont-tel" href="tel:{{ site.phone_main_link }}">{{ site.phone_main }}</a></span></div>
-          {% if site.phone_extra %}<div><i>Второй номер</i><span><a class="cont-tel" href="tel:{{ site.phone_extra_link }}">{{ site.phone_extra }}</a></span></div>{% endif %}
+          <div><i>Отдел продаж</i><span><a class="cont-tel" href="tel:{{ site.phone_main_link }}">{{ site.phone_main }}</a>{% if site.phone_extra %}, <a class="cont-tel" href="tel:{{ site.phone_extra_link }}">{{ site.phone_extra }}</a>{% endif %}</span></div>
+          {% if site.phone_dispatch %}<div><i>Диспетчер по бетону</i><span>{% for number, link in site.phone_dispatch_list %}<a class="cont-tel" href="tel:{{ link }}">{{ number }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span></div>{% endif %}
           <div><i>ЭДО</i><span style="overflow-wrap:anywhere">2BM-2632015284-263201001-201407080742504097250</span></div>
           <div><i>Карьер</i><span>Отгрузка щебня и песка — <a href="{% url 'karer' %}" style="color:var(--accent-d);text-decoration:underline;text-underline-offset:3px">начальник карьера, +7 928 340-81-67</a></span></div>
         </div>
@@ -42,7 +42,7 @@
             <td class="grade">{{ row.title }}</td>
             <td>{{ row.weekdays }}</td>
             <td class="muted">{{ row.sunday }}</td>
-            <td class="ask">{% if row.phone_link %}<a href="tel:{{ row.phone_link }}">{{ row.phone }}</a>{% endif %}</td>
+            <td class="ask">{% for number, link in row.phone_list %}<a href="tel:{{ link }}">{{ number }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</td>
           </tr>
           {% endfor %}
         </tbody>

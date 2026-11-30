@@ -34,10 +34,12 @@ class SiteSettings(models.Model):
     # --- телефоны ---
     phone_main = models.CharField('Телефон отдела продаж', max_length=40,
                                   default='+7 928 821-72-11')
-    phone_extra = models.CharField('Второй телефон', max_length=40, blank=True,
+    phone_extra = models.CharField('Дополнительный телефон отдела продаж', max_length=40, blank=True,
                                    default='+7 928 821-72-02')
+    phone_dispatch = models.CharField('Диспетчер по бетону', max_length=50, blank=True,
+                                      default='+7 928 821-72-13, +7 928 266-96-03')
     phone_note = models.CharField('Подпись под телефоном', max_length=100, blank=True,
-                                  default='Отдел продаж · пн–сб')
+                                  default='Отдел продаж · пн–пт 8:00–17:00, сб 8:00–15:00')
 
     # --- адрес и режим работы ---
     address = models.CharField('Адрес', max_length=250,
@@ -46,7 +48,7 @@ class SiteSettings(models.Model):
                                     default='357522, Ставропольский край, '
                                             'город Пятигорск, Черкесское шоссе, 2 (промзона)')
     work_hours = models.CharField('Режим работы', max_length=120,
-                                  default='пн–сб, 8:00–16:30')
+                                  default='пн–пт 8:00–17:00 · сб 8:00–15:00')
 
     # --- карта ---
     # координаты завода: подставляются в виджет Яндекс.Карт на главной и в контактах
@@ -112,6 +114,16 @@ class SiteSettings(models.Model):
     @property
     def phone_extra_link(self):
         return '+' + re.sub(r'\D', '', self.phone_extra) if self.phone_extra else ''
+
+    @property
+    def phone_dispatch_list(self):
+        result = []
+        for part in self.phone_dispatch.split(','):
+            display = part.strip()
+            digits = re.sub(r'\D', '', display)
+            if digits:
+                result.append((display, '+' + digits))
+        return result
 
 
 class MenuItem(Ordered):

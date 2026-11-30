@@ -388,8 +388,8 @@
         <div class="lab-list" style="margin-top:24px">
           <div><i>Адрес</i><span>{{ site.address_full|default:site.address }}</span></div>
           <div><i>Режим</i><span>{{ site.work_hours }}</span></div>
-          <div><i>Отдел продаж</i><span><a class="cont-tel" href="tel:{{ site.phone_main_link }}">{{ site.phone_main }}</a></span></div>
-          {% if site.phone_extra %}<div><i>Доп. номер</i><span><a class="cont-tel" href="tel:{{ site.phone_extra_link }}">{{ site.phone_extra }}</a></span></div>{% endif %}
+          <div><i>Отдел продаж</i><span><a class="cont-tel" href="tel:{{ site.phone_main_link }}">{{ site.phone_main }}</a>{% if site.phone_extra %}, <a class="cont-tel" href="tel:{{ site.phone_extra_link }}">{{ site.phone_extra }}</a>{% endif %}</span></div>
+          {% if site.phone_dispatch %}<div><i>Диспетчер по бетону</i><span>{% for number, link in site.phone_dispatch_list %}<a class="cont-tel" href="tel:{{ link }}">{{ number }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span></div>{% endif %}
           {% if s.note %}<div><i>Документы</i><span>{{ s.note }}</span></div>{% endif %}
         </div>
       </div>

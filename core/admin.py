@@ -52,7 +52,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
 
     form = SiteSettingsForm
     fieldsets = [
-        ('Телефоны', {'fields': ['phone_main', 'phone_extra', 'phone_note']}),
+        ('Телефоны', {'fields': ['phone_main', 'phone_extra', 'phone_dispatch', 'phone_note']}),
         ('Адрес и режим работы', {'fields': ['address', 'address_full', 'work_hours']}),
         ('Карта', {'fields': ['map_lat', 'map_lon', 'map_zoom'],
                    'description': 'Координаты метки завода на схеме проезда'}),

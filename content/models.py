@@ -169,5 +169,15 @@ class WorkSchedule(Ordered):
     @property
     def phone_link(self):
         """Номер участка в формате ссылки для набора с телефона."""
-        digits = re.sub(r'\D', '', self.phone)
+        digits = re.sub(r'\D', '', self.phone.split(',')[0])
         return '+' + digits if digits else ''
+
+    @property
+    def phone_list(self):
+        result = []
+        for part in self.phone.split(','):
+            display = part.strip()
+            digits = re.sub(r'\D', '', display)
+            if digits:
+                result.append((display, '+' + digits))
+        return result

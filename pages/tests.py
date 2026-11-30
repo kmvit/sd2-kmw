@@ -7,7 +7,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from content.models import WorkSchedule
-from core.models import Card, Page, Section
+from core.models import Card, Page, Section, SiteSettings
 
 
 class AnnualOutputTests(TestCase):
@@ -53,3 +53,53 @@ class RequestFormUnitTests(TestCase):
         response = self.client.get(reverse('kontakty'))
         self.assertContains(
             response, '<a href="tel:+79288217202">+7 928 821-72-02</a>')
+
+
+class ContactScheduleTests(TestCase):
+    def test_confirmed_schedule_and_department_phones(self):
+        migration = import_module('core.migrations.0020_sales_dispatch_schedule')
+        site = SiteSettings.get()
+        site.work_hours = 'пн–сб, 8:00–16:30'
+        site.phone_note = 'Отдел продаж · пн–сб'
+        site.save()
+        home = Page.objects.create(slug='home', admin_title='Главная')
+        contacts = Page.objects.create(slug='kontakty', admin_title='Контакты')
+        faq = Section.objects.create(page=home, key='faq', lead=migration.OLD_FAQ)
+        Section.objects.create(page=contacts, key='map', title='Контакты')
+        Section.objects.create(page=contacts, key='hours', title='Когда что работает')
+        sales = WorkSchedule.objects.create(
+            title='Отдел продаж', weekdays='8:00 — 16:30',
+            phone='+7 928 821-72-11')
+        production = WorkSchedule.objects.create(
+            title='Производство', weekdays='с 8:00, по графику смен',
+            phone='+7 928 821-72-02')
+        shipping = WorkSchedule.objects.create(
+            title='Отгрузка изделий', weekdays='9:00 — 16:00',
+            phone='+7 928 821-72-02')
+        quarry = WorkSchedule.objects.create(
+            title='Карьер', weekdays='пн–пт 6:00 — 17:00',
+            phone='+7 928 340-81-67')
+
+        migration.update_contact_details(apps, SimpleNamespace(connection=connection))
+        for obj in (site, faq, sales, production, shipping, quarry):
+            obj.refresh_from_db()
+        self.assertEqual(site.work_hours, migration.SALES_HOURS)
+        self.assertEqual(site.phone_dispatch_list, [
+            ('+7 928 821-72-13', '+79288217213'),
+            ('+7 928 266-96-03', '+79282669603'),
+        ])
+        self.assertEqual(faq.lead, migration.NEW_FAQ)
+        self.assertEqual(sales.phone_list, [
+            ('+7 928 821-72-11', '+79288217211'),
+            ('+7 928 821-72-02', '+79288217202'),
+        ])
+        self.assertEqual(production.phone, '+7 928 821-72-11')
+        self.assertEqual(shipping.weekdays, 'пн–пт 8:00–16:30 · сб до 14:30')
+        self.assertEqual(shipping.phone, '+7 928 821-72-11')
+        self.assertEqual(quarry.phone, '+7 928 340-81-67')
+        page = self.client.get(reverse('kontakty'))
+        self.assertContains(page, 'Диспетчер по бетону')
+        self.assertContains(page, 'href="tel:+79288217213"')
+        self.assertContains(page, 'href="tel:+79282669603"')
+        self.assertContains(page, 'class="site-tel-stack"')
+        self.assertContains(page, 'пн–пт 8:00–17:00 · сб 8:00–15:00')

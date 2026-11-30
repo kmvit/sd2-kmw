@@ -147,6 +147,8 @@ nav.main>div:hover .dd,nav.main>div:focus-within .dd{display:block}
 nav.main .dd a{display:block;padding:9px 12px;font-size:13.5px;color:var(--text-2)}
 nav.main .dd a:hover{background:var(--bg-3);color:var(--head)}
 .site-cta{display:flex;align-items:center;gap:12px;flex:none}
+.site-tel-stack{display:grid;gap:2px}
+.site-tel-stack .site-tel b{font-size:15px}
 .site-tel{text-align:right;line-height:1.25}
 .site-tel b{display:block;font-family:var(--font-h);font-weight:600;font-size:17px;
   letter-spacing:.04em;color:var(--head)}
