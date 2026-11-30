@@ -4,6 +4,8 @@
 Всё это живёт отдельно от страниц: сотрудники и сертификаты показываются
 в нескольких местах сайта, а править их удобнее одним списком.
 """
+import re
+
 from django.db import models
 
 from core.models import Ordered
@@ -163,3 +165,9 @@ class WorkSchedule(Ordered):
 
     def __str__(self):
         return self.title
+
+    @property
+    def phone_link(self):
+        """Номер участка в формате ссылки для набора с телефона."""
+        digits = re.sub(r'\D', '', self.phone)
+        return '+' + digits if digits else ''

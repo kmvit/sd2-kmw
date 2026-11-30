@@ -29,12 +29,26 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
         <div><label class="f-label" for="r-prod">Что нужно</label>
           <select class="f-input" id="r-prod" name="product">
-            {% for option in product_options %}<option{% if option == product_default %} selected{% endif %}>{{ option }}</option>{% endfor %}
+            {% for option in product_options %}<option{% if option == product_default %} selected{% endif %} data-asphalt="{% if option == 'Асфальтобетон' %}true{% else %}false{% endif %}">{{ option }}</option>{% endfor %}
           </select>
         </div>
-        <div><label class="f-label" for="r-vol">Объём и адрес</label>
-          <input class="f-input" id="r-vol" name="details" type="text" placeholder="20 м³, Пятигорск" /></div>
+        <div><label class="f-label" for="r-vol" id="r-vol-label">{% if product_default == 'Асфальтобетон' %}Количество (т) и адрес{% else %}Объём (м³) и адрес{% endif %}</label>
+          <input class="f-input" id="r-vol" name="details" type="text" placeholder="{% if product_default == 'Асфальтобетон' %}20 т, Пятигорск{% else %}20 м³, Пятигорск{% endif %}" /></div>
       </div>
+      <script>
+      (() => {
+        const product = document.getElementById('r-prod');
+        const quantity = document.getElementById('r-vol');
+        const label = document.getElementById('r-vol-label');
+        function syncQuantityUnit() {
+          const asphalt = product.selectedOptions[0]?.dataset.asphalt === 'true';
+          label.textContent = asphalt ? 'Количество (т) и адрес' : 'Объём (м³) и адрес';
+          quantity.placeholder = asphalt ? '20 т, Пятигорск' : '20 м³, Пятигорск';
+        }
+        product.addEventListener('change', syncQuantityUnit);
+        syncQuantityUnit();
+      })();
+      </script>
       {% endif %}
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
       <!-- по 152-ФЗ согласие — активное действие, галочка по умолчанию снята -->

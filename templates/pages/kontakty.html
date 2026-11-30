@@ -42,7 +42,7 @@
             <td class="grade">{{ row.title }}</td>
             <td>{{ row.weekdays }}</td>
             <td class="muted">{{ row.sunday }}</td>
-            <td class="ask">{{ row.phone }}</td>
+            <td class="ask">{% if row.phone_link %}<a href="tel:{{ row.phone_link }}">{{ row.phone }}</a>{% endif %}</td>
           </tr>
           {% endfor %}
         </tbody>
