@@ -209,11 +209,11 @@ class Command(BaseCommand):
                 title=title, grade=grade,
                 defaults={'group': group, 'mobility': mob, 'purpose': purpose, 'price': price,
                           'price_label': label, 'price_prefix': '', 'order': i * 10})
-        for i, (group, title, fr, gost, spec, price, label) in enumerate(rows.AGGREGATES, 1):
+        for i, (group, title, fr, gost, spec, price, prefix) in enumerate(rows.AGGREGATES, 1):
             Aggregate.objects.get_or_create(
                 title=title, fraction=fr,
                 defaults={'group': group, 'gost': gost, 'spec': spec, 'price': price,
-                          'price_label': label or 'По запросу', 'order': i * 10})
+                          'price_prefix': prefix, 'order': i * 10})
         for i, (title, mtype, grade, purpose, price, label) in enumerate(rows.ASPHALT, 1):
             AsphaltMix.objects.get_or_create(
                 title=title,
