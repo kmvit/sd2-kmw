@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% include "partials/phero.html" with crumb="Минеральный порошок" hero_fallback="img/mineral-powder-plant.jpg" cta1="Смотреть цены" cta1_url="#price" %}
+{% include "partials/about.html" %}
+<section class="bt" id="price">
+  <div class="wrap">
+    <div class="sec-head"><h2>Цены на минеральный порошок и известняковую муку</h2></div>
+    {% include "partials/aggregate_table.html" with caption="Минеральный порошок и известняковая мука · цены без доставки" %}
+  </div>
+</section>
+{% endblock %}

@@ -32,6 +32,7 @@ PAGES = [
     (SECTIONS['zhbi'].lstrip('/'),        'zhbi',         'zhbi',         'products'),
     (SECTIONS['asfalt'].lstrip('/'),      'asfalt',       'asfalt',       'products'),
     (SECTIONS['karer'].lstrip('/'),       'karer',        'karer',        'karer'),
+    ('mineralnyy-poroshok/', 'mineral_powder', 'mineral_powder', 'products'),
     ('dostavka/',            'dostavka',     'dostavka',     'dostavka'),
     ('laboratoriya/',        'laboratoriya', 'laboratoriya', 'lab'),
     ('obekty/',              'obekty',       'obekty',       'obekty'),
@@ -42,13 +43,14 @@ PAGES = [
 
 # Что предлагается в поле «Что нужно» формы заявки
 PRODUCT_OPTIONS = ['Бетон или раствор', 'ЖБИ, плитка, бордюр',
-                   'Асфальтобетон', 'Щебень или песок']
+                   'Асфальтобетон', 'Щебень или песок', 'Минеральный порошок']
 
 # Какой пункт списка выбран по умолчанию на конкретной странице
 PRODUCT_DEFAULT = {
     'zhbi': 'ЖБИ, плитка, бордюр',
     'asfalt': 'Асфальтобетон',
     'karer': 'Щебень или песок',
+    'mineral_powder': 'Минеральный порошок',
 }
 
 
@@ -72,8 +74,12 @@ def page_extras(slug):
                 'greenhouses': ProjectObject.objects.filter(is_greenhouse=True, **published)}
     if slug == 'asfalt':
         return {'mixes': AsphaltMix.objects.filter(**published)}
-    if slug == 'karer':
-        return {'aggregates': Aggregate.objects.filter(**published)}
+    if slug in ('karer', 'mineral_powder'):
+        aggregates = Aggregate.objects.filter(**published)
+        powder = aggregates.filter(group__in=('Минеральный порошок · ГОСТ 32761-2014', 'Известняковая мука'))
+        if slug == 'mineral_powder':
+            aggregates = powder
+        return {'aggregates': aggregates}
     if slug == 'dostavka':
         return {'zones': DeliveryZone.objects.filter(**published),
                 'pumps': ConcretePump.objects.filter(**published)}

@@ -8,30 +8,8 @@
 <section id="price">
   <div class="wrap">
     {% include "partials/sec_head.html" %}
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <caption>Инертные материалы · цены с карьера, без доставки</caption>
-        <thead>
-          <tr><th>Наименование</th><th>Фракция</th><th>ГОСТ</th><th>Характеристики</th>
-              <th>Цена за тонну</th></tr>
-        </thead>
-        <tbody>
-          {% regroup aggregates by group as bands %}
-          {% for band in bands %}
-            {% if band.grouper %}<tr class="band"><td colspan="5">{{ band.grouper }}</td></tr>{% endif %}
-            {% for item in band.list %}
-            <tr>
-              <td class="grade">{{ item.title }}</td>
-              <td>{{ item.fraction }}</td>
-              <td class="muted">{{ item.gost }}</td>
-              <td class="muted">{{ item.spec }}</td>
-              {% include "partials/price_cell.html" %}
-            </tr>
-            {% endfor %}
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
+    {% include "partials/aggregate_table.html" with caption="Прайс карьера · цены без доставки" %}
+    <a class="link-more" href="{% url 'mineral_powder' %}">О минеральном порошке и известняковой муке →</a>
     {% if s.note %}<p class="tbl-note">{{ s.note }}</p>{% endif %}
   </div>
 </section>

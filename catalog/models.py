@@ -34,7 +34,7 @@ class Priced(models.Model):
 
 
 class Direction(Ordered):
-    """Направление производства — четыре строки-реестра на главной."""
+    """Направление производства на главной."""
 
     title = models.CharField('Название', max_length=120)
     text = models.TextField('Описание', blank=True)
