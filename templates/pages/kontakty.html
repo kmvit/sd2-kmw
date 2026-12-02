@@ -10,6 +10,7 @@
       <div>
         <p class="stamp">{{ s.stamp }}</p>
         <h2 style="margin-top:14px;color:#12181D;font-size:clamp(26px,3.4vw,46px)">{{ s.title|safe }}</h2>
+        <p class="prose" style="margin-top:18px">Стройдеталь-2, бетонный завод <a href="https://ganin-group.ru/" style="color:var(--accent-d);text-decoration:underline;text-underline-offset:3px">Ганин Групп</a> в Пятигорске</p>
         <div class="lab-list" style="margin-top:24px">
           <div><i>Адрес</i><span>{{ site.address_full|default:site.address }}</span></div>
           <div><i>Отдел продаж</i><span><a class="cont-tel" href="tel:{{ site.phone_main_link }}">{{ site.phone_main }}</a>{% if site.phone_extra %}, <a class="cont-tel" href="tel:{{ site.phone_extra_link }}">{{ site.phone_extra }}</a>{% endif %}</span></div>

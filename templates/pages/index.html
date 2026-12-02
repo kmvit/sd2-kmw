@@ -10,6 +10,7 @@
     <p class="stamp">{{ page.stamp }}</p>
     <h1>{{ page.h1|safe }}</h1>
     <p class="sub">{{ page.subtitle }}</p>
+    <p class="hero-also">Стройдеталь-2, бетонный завод <a href="https://ganin-group.ru/">Ганин Групп</a> в Пятигорске</p>
     <p class="hero-also">Также с завода: <a href="#products">ЖБИ и плитка · асфальтобетон · щебень и песок</a></p>
     <div class="cta-row">
       <a class="btn btn--solid" href="{% url 'delivery_quote' %}?origin={{ request.path|urlencode }}">Узнать цену с доставкой</a>
