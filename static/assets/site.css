@@ -168,7 +168,8 @@ nav.main .dd a:hover{background:var(--bg-3);color:var(--head)}
 :root[data-theme="light"] .theme-tgl .i-moon{display:block}
 
 /* ---------- ПЕРВЫЙ ЭКРАН ---------- */
-.hero{min-height:min(100svh,940px);display:flex;align-items:flex-end;
+.hero,.phero{min-height:100vh;min-height:100svh}
+.hero{display:flex;align-items:flex-end;
   padding:clamp(120px,15svh,180px) 0 0;position:relative;overflow:hidden}
 .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hero-shade{position:absolute;inset:0;background:
@@ -218,7 +219,7 @@ nav.main .dd a:hover{background:var(--bg-3);color:var(--head)}
 .phero .sub{margin-top:16px;max-width:60ch;font-size:clamp(15px,1.1vw,17.5px);
   color:var(--silver);line-height:1.68}
 .phero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.phero--fullscreen{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end}
+.phero--fullscreen{display:flex;align-items:flex-end}
 .phero--fullscreen .wrap{width:100%}
 .phero--fullscreen .phero-shade{background:
   linear-gradient(180deg,rgba(13,18,23,.32),rgba(13,18,23,.15) 34%,rgba(13,18,23,.9) 100%),
@@ -670,7 +671,7 @@ footer.site{background:var(--bg-foot);border-top:1px solid var(--edge);padding:c
   .site-tel{display:none}
 }
 @media (max-width:640px){
-  .hero{align-items:flex-start;min-height:auto;padding-top:104px;padding-bottom:16px}
+  .hero{align-items:flex-start;padding-top:104px;padding-bottom:16px}
   .hero h1{font-size:clamp(32px,9vw,52px)}
   .hero-facts{grid-template-columns:1fr}
   .hero-facts div{padding:13px 0}
