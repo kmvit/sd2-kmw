@@ -1,0 +1,32 @@
+{% load static %}
+<section class="bt" id="delivery-prices">
+  <div class="wrap">
+    <div class="sec-head"><h2>Прайс на доставку минерального порошка</h2></div>
+    {% if site.show_prices %}
+      <p class="lead">Тарифы с 17.11.2026 для физических и юридических лиц.</p>
+      <p style="margin:16px 0"><a class="link-more" href="{% static 'docs/mineral-powder-delivery-rates.pdf' %}">Скачать прайс доставки (PDF) ↓</a></p>
+      <div class="faq">
+        {% for band, routes in delivery_rates %}
+          <details>
+            <summary>{{ band }}</summary>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <caption>Доставка минерального порошка · {{ band|lower }}</caption>
+                <thead>
+                  <tr><th scope="col">Пункт назначения</th><th scope="col">Расстояние, км</th><th scope="col">Цена, ₽/т</th></tr>
+                </thead>
+                <tbody>
+                  {% for town, distance, price in routes %}
+                    <tr><th scope="row">{{ town }}</th><td>{{ distance }}</td><td>{{ price }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+    {% else %}
+      <a class="link-more" href="#request">Запросить стоимость доставки →</a>
+    {% endif %}
+  </div>
+</section>

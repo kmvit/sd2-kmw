@@ -22,6 +22,7 @@ from leads.forms import DirectorMessageForm, LeadForm
 from leads.notify import notify_director, notify_lead
 
 from .legacy import SECTIONS
+from .mineral_powder_delivery import DELIVERY_RATES
 from .zhbi_request import ZhbiRequestForm
 
 # (адрес, имя маршрута, шаблон, какой пункт меню подсветить)
@@ -78,7 +79,7 @@ def page_extras(slug):
         aggregates = Aggregate.objects.filter(**published)
         powder = aggregates.filter(group__in=('Минеральный порошок · ГОСТ 32761-2014', 'Известняковая мука'))
         if slug == 'mineral_powder':
-            aggregates = powder
+            return {'aggregates': powder, 'delivery_rates': DELIVERY_RATES}
         return {'aggregates': aggregates}
     if slug == 'dostavka':
         return {'zones': DeliveryZone.objects.filter(**published),
