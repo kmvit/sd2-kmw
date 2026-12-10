@@ -2,7 +2,7 @@
 
 {% block content %}
 <section class="phero" id="top">
-  <img class="phero-media" src="{% if group.photo %}{{ group.photo.url }}{% else %}{% static 'img/zavod-318509.jpg' %}{% endif %}" alt="{{ group.title }}" />
+  <img class="phero-media" src="{% static 'img/zhbi/wall-blocks-hero.jpg' %}" alt="{{ group.title }}" />
   <span class="phero-shade"></span>
   <div class="wrap">
     {% url 'zhbi' as zhbi_url %}{% include "partials/crumbs.html" with current=group.title parent_title="ЖБИ и плитка" parent_url=zhbi_url %}

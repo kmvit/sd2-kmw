@@ -3,7 +3,20 @@
 {% block content %}
 {# у группы ЖБИ нет отдельных полей шапки — берём их из самой группы #}
 <section class="phero" id="top">
-  <img class="phero-media" src="{% if group.slug == 'parkovochnye-ogranichiteli' %}{% static 'img/zhbi/parking-stops-hero.jpg' %}{% elif group.slug == 'plity-dorozhnye' %}{% static 'img/zhbi/road-slabs-hero.jpg' %}{% elif group.photo %}{{ group.photo.url }}{% else %}{% static 'img/zavod-318509.jpg' %}{% endif %}" alt="{{ group.title }}" />
+  {% if group.slug == 'parkovochnye-ogranichiteli' %}
+    {% static 'img/zhbi/parking-stops-hero.jpg' as hero_image %}
+  {% elif group.slug == 'plity-dorozhnye' %}
+    {% static 'img/zhbi/road-slabs-hero.jpg' as hero_image %}
+  {% elif group.slug == 'plity-perekrytiya-kolodca' %}
+    {% static 'img/zhbi/well-cover-slabs-hero.jpg' as hero_image %}
+  {% elif group.slug == 'bordyury' %}
+    {% static 'img/zhbi/curbs-hero.jpg' as hero_image %}
+  {% elif group.slug == 'lotki-teplotrass' %}
+    {% static 'img/zhbi/heating-trays-hero.jpg' as hero_image %}
+  {% elif group.slug == 'lotki-prikromochnye' %}
+    {% static 'img/zhbi/edge-trays-hero.jpg' as hero_image %}
+  {% endif %}
+  <img class="phero-media" src="{% if hero_image %}{{ hero_image }}{% elif group.photo %}{{ group.photo.url }}{% else %}{% static 'img/zavod-318509.jpg' %}{% endif %}" alt="{{ group.title }}" />
   <span class="phero-shade"></span>
   <div class="wrap">
     {% url 'zhbi' as zhbi_url %}{% include "partials/crumbs.html" with current=group.title parent_title="ЖБИ и плитка" parent_url=zhbi_url %}
