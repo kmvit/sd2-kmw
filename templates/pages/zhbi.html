@@ -11,13 +11,7 @@
     <div class="cat">
       {% for g in groups %}
       <a class="cat-item" href="{{ g.get_absolute_url }}">
-        <span class="ph">
-          {% if g.slug == 'trotuarnaya-plitka' %}
-            <img src="{% static 'img/zhbi/paving-catalog.jpg' %}" alt="{{ g.title }}" loading="lazy" />
-          {% elif g.photo %}
-            <img src="{{ g.photo.url }}" alt="{{ g.title }}" loading="lazy" />
-          {% endif %}
-        </span>
+        <span class="ph">{% if g.photo %}<img src="{{ g.photo.url }}" alt="{{ g.title }}" loading="lazy" />{% endif %}</span>
         <span class="kinds">{{ g.kinds_label }}</span>
         <b>{{ g.title }}</b>
         <span class="go">Смотреть →</span>
