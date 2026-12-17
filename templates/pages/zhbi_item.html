@@ -5,6 +5,10 @@
 <section class="phero" id="top">
   {% if group.slug == 'parkovochnye-ogranichiteli' %}
     {% static 'img/zhbi/parking-stops-hero.jpg' as hero_image %}
+  {% elif group.slug == 'fbs-bloki' %}
+    {% static 'img/zhbi/fbs-hero.jpg' as hero_image %}
+  {% elif group.slug == 'kolca-kolodcev' %}
+    {% static 'img/zhbi/well-rings-hero.jpg' as hero_image %}
   {% elif group.slug == 'plity-dorozhnye' %}
     {% static 'img/zhbi/road-slabs-hero.jpg' as hero_image %}
   {% elif group.slug == 'plity-perekrytiya-kolodca' %}

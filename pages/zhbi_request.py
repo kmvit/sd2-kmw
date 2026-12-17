@@ -23,8 +23,13 @@ class ZhbiRequestForm(LeadForm):
 
     def variant_choices(self):
         if self.group.custom_template == 'zhbi_plitka':
-            return [(str(item.pk), ' · '.join(filter(None, (item.title, item.size, item.thickness))))
-                    for item in PavingModel.objects.filter(published=True)]
+            square_titles = {'Квадрат 100 × 100', 'Квадрат 200 × 200'}
+            return [
+                (str(item.pk), f'{item.size} × {item.thickness}'
+                 if item.title in square_titles and item.size and item.thickness
+                 else ' · '.join(filter(None, (item.title, item.size, item.thickness))))
+                for item in PavingModel.objects.filter(published=True)
+            ]
         if self.group.custom_template == 'zhbi_bloki':
             items = WallBlock.objects.filter(published=True)
         else:
