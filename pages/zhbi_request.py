@@ -23,18 +23,42 @@ class ZhbiRequestForm(LeadForm):
 
     def variant_choices(self):
         if self.group.custom_template == 'zhbi_plitka':
-            square_titles = {'Квадрат 100 × 100', 'Квадрат 200 × 200'}
-            return [
-                (str(item.pk), f'{item.size} × {item.thickness}'
-                 if item.title in square_titles and item.size and item.thickness
-                 else ' · '.join(filter(None, (item.title, item.size, item.thickness))))
-                for item in PavingModel.objects.filter(published=True)
-            ]
+            return self.paving_choices()
         if self.group.custom_template == 'zhbi_bloki':
             items = WallBlock.objects.filter(published=True)
         else:
             items = self.group.items.filter(published=True)
         return [(str(item.pk), item.title) for item in items]
+
+    @staticmethod
+    def paving_choices():
+        square_titles = ('Квадрат 100 × 100', 'Квадрат 200 × 200')
+        models = list(PavingModel.objects.filter(published=True))
+        choices = []
+        squares = {}
+        insertion_index = None
+        for item in models:
+            if item.title in square_titles and item.thickness in ('60 мм', '40 мм'):
+                if insertion_index is None:
+                    insertion_index = len(choices)
+                squares[(item.title, item.thickness)] = str(item.pk)
+            else:
+                label = ' · '.join(filter(None, (item.title, item.size, item.thickness)))
+                choices.append((str(item.pk), label))
+        if insertion_index is None:
+            return choices
+
+        square_choices = []
+        for thickness in ('60 мм', '40 мм'):
+            for title in square_titles:
+                value = squares.get((title, thickness))
+                if value is None and thickness == '40 мм' and (title, '60 мм') in squares:
+                    # Отдельный типоразмер для заявки, без дополнительной строки в прайсе.
+                    value = f"{squares[(title, '60 мм')]}-40mm"
+                if value is not None:
+                    square_choices.append((value, f'{title} × {thickness}'))
+        choices[insertion_index:insertion_index] = square_choices
+        return choices
 
     def save(self, commit=True):
         lead = super().save(commit=False)
