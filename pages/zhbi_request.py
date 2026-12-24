@@ -52,8 +52,8 @@ class ZhbiRequestForm(LeadForm):
         for thickness in ('60 мм', '40 мм'):
             for title in square_titles:
                 value = squares.get((title, thickness))
-                if value is None and thickness == '40 мм' and (title, '60 мм') in squares:
-                    # Отдельный типоразмер для заявки, без дополнительной строки в прайсе.
+                if thickness == '40 мм' and (title, '60 мм') in squares:
+                    # Сохраняем прежнее значение для уже открытых форм заявки.
                     value = f"{squares[(title, '60 мм')]}-40mm"
                 if value is not None:
                     square_choices.append((value, f'{title} × {thickness}'))
